@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Salon Prototipi (v3.28.1)</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
+<title>Salon Prototipi (v3.29)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +113,7 @@ button.eqcard{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .eqgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .eqcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .eqcard.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
-.eqimg{width:100%;height:110px;border-radius:10px;object-fit:cover;background:var(--bg);display:block}
+.eqimg{width:100%;height:140px;border-radius:10px;object-fit:contain;background:#f4f2ee;display:block} /* v3.29: 3:4 görsel kırpılmasın */
 .eqph{width:100%;height:110px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mut);font-size:12px;padding:8px}
 .undo{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--warnbg);color:var(--warn);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px;font-weight:500}
 .undo button{min-height:34px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px;padding:0 10px}
@@ -150,42 +150,43 @@ button.eqcard{font:inherit;color:inherit;text-align:left;cursor:pointer}
 
 <script>
 {
-const APP_VER="prototip v3.28.1";
+const APP_VER="prototip v3.29";
 const SES_KEY="salonProto3_ses";
 /* ---------- VERİ ---------- */
 const REG={omuz:"Omuz",gogus:"Göğüs",sirt:"Sırt",kol_on:"Ön kol (biceps)",kol_arka:"Arka kol (triceps)",karin:"Karın",bel:"Bel",kalca:"Kalça / basen",on_bacak:"Ön bacak",arka_bacak:"Arka bacak",kalf:"Kalf"};
 const EQ={bench:"Bench sehpası",cable:"Kablo istasyonu",scott:"Scott sehpası",lat:"Lat pulldown",row:"Seated row",rack:"Squat rack",dumb:"Dambıl",lcurl:"Oturarak leg curl makinesi",lycurl:"Yatarak leg curl makinesi",stcurlm:"Ayakta leg curl makinesi",lpress:"Leg press 45°",hlpress:"Oturarak (yatay) leg press",lext:"Leg extension makinesi",calf:"Ayakta kalf makinesi",seatcalf:"Oturarak kalf makinesi",tbar:"T-Bar row",bw:"Vücut ağırlığı",hyper:"Hyperextension",smith:"Smith makinesi",hack:"Hack squat",cpress:"Chest press makinesi",spress:"Shoulder press makinesi",pull:"Barfiks barı",assist:"Destekli barfiks / dips makinesi",pec:"Pec deck",hip:"Hip thrust sehpası",hipm:"Hip thrust makinesi",abd:"Abductor makinesi",add:"Adductor makinesi",bar:"Olimpik bar"}; /* v3.24: lcurl/calf/lpress/pull/hip çeşitlere ayrıldı */
+/* v3.29: 29 alet tek tip 3D stüdyo görseli (Gemini üretimi, Abdullah onaylı 11 Ara). bw görselsiz. Ham PNG: ornek-gorseller/kaynak-3d/ */
 const EQ_META={
-  bench:{cat:"serbest",reg:"Göğüs",img:"ornek-gorseller/05-olympic-bench-press.jpg"},
-  cable:{cat:"kablo",reg:"Tüm vücut",img:"ornek-gorseller/v2-cable.jpg"},
-  scott:{cat:"serbest",reg:"Ön kol",img:"ornek-gorseller/v2-scott.jpg"},
-  lat:{cat:"kablo",reg:"Sırt",img:"ornek-gorseller/v2-lat.jpg"},
-  row:{cat:"kablo",reg:"Sırt",img:"ornek-gorseller/34-multi-station-cable.jpg"},
-  rack:{cat:"serbest",reg:"Bacak / Omuz",img:"ornek-gorseller/29-power-rack.jpg"},
-  dumb:{cat:"serbest",reg:"Tüm vücut",img:"ornek-gorseller/v2-dumb.jpg"},
-  lcurl:{cat:"makine",reg:"Arka bacak",img:"ornek-gorseller/v2-lcurl.jpg"},
-  lycurl:{cat:"makine",reg:"Arka bacak",img:null},
-  stcurlm:{cat:"makine",reg:"Arka bacak",img:null},
-  lpress:{cat:"makine",reg:"Ön bacak",img:"ornek-gorseller/v2-lpress.jpg"},
-  hlpress:{cat:"makine",reg:"Ön bacak",img:"ornek-gorseller/v2-hlpress.jpg"},
-  lext:{cat:"makine",reg:"Ön bacak",img:"ornek-gorseller/v2-lext.jpg"},
-  calf:{cat:"makine",reg:"Kalf",img:"ornek-gorseller/v2-calf.jpg"},
-  seatcalf:{cat:"makine",reg:"Kalf",img:"ornek-gorseller/v2-seatcalf.jpg"},
-  tbar:{cat:"serbest",reg:"Sırt",img:null},
+  bench:{cat:"serbest",reg:"Göğüs",img:"ornek-gorseller/v3-bench.webp"},
+  cable:{cat:"kablo",reg:"Tüm vücut",img:"ornek-gorseller/v3-cable.webp"},
+  scott:{cat:"serbest",reg:"Ön kol",img:"ornek-gorseller/v3-scott.webp"},
+  lat:{cat:"kablo",reg:"Sırt",img:"ornek-gorseller/v3-lat.webp"},
+  row:{cat:"kablo",reg:"Sırt",img:"ornek-gorseller/v3-row.webp"},
+  rack:{cat:"serbest",reg:"Bacak / Omuz",img:"ornek-gorseller/v3-rack.webp"},
+  dumb:{cat:"serbest",reg:"Tüm vücut",img:"ornek-gorseller/v3-dumb.webp"},
+  lcurl:{cat:"makine",reg:"Arka bacak",img:"ornek-gorseller/v3-lcurl.webp"},
+  lycurl:{cat:"makine",reg:"Arka bacak",img:"ornek-gorseller/v3-lycurl.webp"},
+  stcurlm:{cat:"makine",reg:"Arka bacak",img:"ornek-gorseller/v3-stcurlm.webp"},
+  lpress:{cat:"makine",reg:"Ön bacak",img:"ornek-gorseller/v3-lpress.webp"},
+  hlpress:{cat:"makine",reg:"Ön bacak",img:"ornek-gorseller/v3-hlpress.webp"},
+  lext:{cat:"makine",reg:"Ön bacak",img:"ornek-gorseller/v3-lext.webp"},
+  calf:{cat:"makine",reg:"Kalf",img:"ornek-gorseller/v3-calf.webp"},
+  seatcalf:{cat:"makine",reg:"Kalf",img:"ornek-gorseller/v3-seatcalf.webp"},
+  tbar:{cat:"serbest",reg:"Sırt",img:"ornek-gorseller/v3-tbar.webp"},
   bw:{cat:"serbest",reg:"Tüm vücut",img:null},
-  hyper:{cat:"serbest",reg:"Bel / Kalça",img:"ornek-gorseller/v2-hyper.jpg"},
-  smith:{cat:"makine",reg:"Tüm vücut",img:"ornek-gorseller/v2-smith.jpg"},
-  hack:{cat:"makine",reg:"Ön bacak",img:null},
-  cpress:{cat:"makine",reg:"Göğüs",img:"ornek-gorseller/v2-cpress.jpg"},
-  spress:{cat:"makine",reg:"Omuz",img:"ornek-gorseller/v2-spress.jpg"},
-  pull:{cat:"serbest",reg:"Sırt",img:"ornek-gorseller/v2-pull.jpg"},
-  assist:{cat:"makine",reg:"Sırt / Arka kol",img:"ornek-gorseller/11-assisted-pullup-dip.jpg"},
-  pec:{cat:"makine",reg:"Göğüs / Arka omuz",img:"ornek-gorseller/v2-pec.jpg"},
-  hip:{cat:"serbest",reg:"Kalça",img:"ornek-gorseller/v2-hip.jpg"},
-  hipm:{cat:"makine",reg:"Kalça",img:null},
-  abd:{cat:"makine",reg:"Kalça / Basen",img:"ornek-gorseller/23-hip-abductor.jpg"},
-  add:{cat:"makine",reg:"İç bacak",img:"ornek-gorseller/v2-add.jpg"},
-  bar:{cat:"serbest",reg:"Tüm vücut",img:"ornek-gorseller/v2-bar.jpg"}
+  hyper:{cat:"serbest",reg:"Bel / Kalça",img:"ornek-gorseller/v3-hyper.webp"},
+  smith:{cat:"makine",reg:"Tüm vücut",img:"ornek-gorseller/v3-smith.webp"},
+  hack:{cat:"makine",reg:"Ön bacak",img:"ornek-gorseller/v3-hack.webp"},
+  cpress:{cat:"makine",reg:"Göğüs",img:"ornek-gorseller/v3-cpress.webp"},
+  spress:{cat:"makine",reg:"Omuz",img:"ornek-gorseller/v3-spress.webp"},
+  pull:{cat:"serbest",reg:"Sırt",img:"ornek-gorseller/v3-pull.webp"},
+  assist:{cat:"makine",reg:"Sırt / Arka kol",img:"ornek-gorseller/v3-assist.webp"},
+  pec:{cat:"makine",reg:"Göğüs / Arka omuz",img:"ornek-gorseller/v3-pec.webp"},
+  hip:{cat:"serbest",reg:"Kalça",img:"ornek-gorseller/v3-hip.webp"},
+  hipm:{cat:"makine",reg:"Kalça",img:"ornek-gorseller/v3-hipm.webp"},
+  abd:{cat:"makine",reg:"Kalça / Basen",img:"ornek-gorseller/v3-abd.webp"},
+  add:{cat:"makine",reg:"İç bacak",img:"ornek-gorseller/v3-add.webp"},
+  bar:{cat:"serbest",reg:"Tüm vücut",img:"ornek-gorseller/v3-bar.webp"}
 };
 /* risk: H yüksek, M orta, L düşük (varsayım – Abdullah düzeltecek) */
 const EX={
@@ -646,8 +647,7 @@ function estimate(){
   const lo=Math.max(mm[0],fm[0],um[0]),hi=mm[1]+fm[1]+um[1];return{gain,fat,up,mm,fm,lo,hi,rate:rates};
 }
 let photoBen=null,view="on";
-/* v3.24: insansız alet fotoğrafları (Commons + Flickr). Görseller yalnız küçültüldü, kırpılmadı. Kayıt: ornek-gorseller/LISANS-VE-KAYNAK.md */
-const IMG_CREDITS=[["Bench sehpası", "Bench press", "SAgbley", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bench_press.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Kablo istasyonu", "Functional Trainer Exercise Machine at Gym", "KeepActive Australia", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Functional_Trainer_Exercise_Machine_at_Gym.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Scott sehpası", "Seated Bicep Curls", "Dakil Auctioneers", "CC BY 2.0", "https://www.flickr.com/photos/29694550@N06/19700501251", "https://creativecommons.org/licenses/by/2.0/"], ["Lat pulldown", "Diverging Lat Pulldown Machine", "Teddyhtsai", "CC0", "https://commons.wikimedia.org/wiki/File:Diverging_Lat_Pulldown_Machine.jpg", "https://creativecommons.org/publicdomain/zero/1.0/"], ["Seated row (kablo)", "Multifunctional cable and row machines in a gym", "San Francisco Foghorn", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Multifunctional_cable_and_row_machines_in_a_gym.jpg", "https://creativecommons.org/licenses/by/2.0/"], ["Squat rack", "Power Rack", "Wissembourg", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Power_Rack.JPG", "https://creativecommons.org/licenses/by-sa/3.0/"], ["Dambıl", "Dumbbells on rack 20180112", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Oturarak leg curl", "Weight Seated Leg Curl", "Dakil Auctioneers", "CC BY 2.0", "https://www.flickr.com/photos/29694550@N06/19507913538", "https://creativecommons.org/licenses/by/2.0/"], ["Leg press 45°", "Incline leg Press", "Dakil Auctioneers", "CC BY 2.0", "https://www.flickr.com/photos/29694550@N06/19669752166", "https://creativecommons.org/licenses/by/2.0/"], ["Oturarak leg press", "leg-press-ortus-fitness", "ORTUS FITNESS", "CC BY 2.0", "https://www.flickr.com/photos/58504556@N07/44246985224", "https://creativecommons.org/licenses/by/2.0/"], ["Leg extension", "Leg Extension", "Aliva Sahoo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Leg_Extension.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Ayakta kalf", "Standing Calf Press", "Dakil Auctioneers", "CC BY 2.0", "https://www.flickr.com/photos/29694550@N06/19695964185", "https://creativecommons.org/licenses/by/2.0/"], ["Oturarak kalf", "Seated Calf Raise", "Dakil Auctioneers", "CC BY 2.0", "https://www.flickr.com/photos/29694550@N06/19507914228", "https://creativecommons.org/licenses/by/2.0/"], ["Hyperextension", "Hyper bench", "Teemeah", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hyper_bench.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Smith makinesi", "módulo multipower smith machine", "ORTUS FITNESS", "Public Domain Mark 1.0", "https://www.flickr.com/photos/58504556@N07/38998426212", "https://creativecommons.org/publicdomain/mark/1.0/"], ["Chest press", "Dual Axis Chest Press", "Dakil Auctioneers", "CC BY 2.0", "https://www.flickr.com/photos/29694550@N06/19700502741", "https://creativecommons.org/licenses/by/2.0/"], ["Shoulder press", "Shoulder Press", "Aliva Sahoo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shoulder_Press.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Barfiks barı", "Pull-up bar", "Santeri Viinamäki", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Pull-up_bar.JPG", "https://creativecommons.org/licenses/by/4.0/"], ["Destekli barfiks", "Dip and pull-up machine", "Teemeah", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dip_and_pull-up_machine.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Pec deck", "Pec deck Fly", "Aliva Sahoo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pec_deck_Fly.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Hip thrust sehpası", "Two weight training benches", "Wolfgang1018", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Two_weight_training_benches.jpg", "https://creativecommons.org/licenses/by-sa/3.0/"], ["Abductor", "Hip abductor machine", "Teemeah", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hip_abductor_machine.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Adductor", "Inner Thigh Abductor", "Dakil Auctioneers", "CC BY 2.0", "https://www.flickr.com/photos/29694550@N06/19700501831", "https://creativecommons.org/licenses/by/2.0/"], ["Olimpik bar", "Olympic barbell at FIBO 2019 in Cologne, Germany", "dronepicr", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Olympic_barbell_at_FIBO_2019_in_Cologne,_Germany_(47952458387).jpg", "https://creativecommons.org/licenses/by/2.0/"]];
+/* v3.29: Commons/Flickr fotoğrafları kullanılmıyor (eski kayıt: ornek-gorseller/LISANS-VE-KAYNAK.md, v2 dosyaları silinmedi). */
 let resetAsk=false;
 function ben(){
   const p=st.prof,g=st.goal,v=volume(),heat={};Object.keys(v).forEach(r=>heat[r]=clamp(v[r]/10,0,1));
@@ -723,7 +723,7 @@ function ben(){
   h+=`<details${resetAsk?" open":""}><summary>Verilerim</summary><div><button class="ghost" data-a="export">Verilerimi kopyala (yedek)</button>${resetAsk?`<div class="note n-red" style="margin:0"><b>Emin misin?</b> Tüm set kayıtları, salonlar ve ayarlar silinir. Geri alınamaz.<div class="g2" style="margin-top:8px"><button class="ghost" style="color:var(--red)" data-a="resetyes">Evet, sıfırla</button><button class="ghost" data-a="resetno">Vazgeç</button></div></div>`:`<button class="ghost" data-a="reset">Prototipi sıfırla</button>`}
   <div class="g2"><button class="ghost" data-a="onbA">İlk açılışı dene (A)</button><button class="ghost" data-a="onbB">İlk açılışı dene (B)</button></div>
   <button class="ghost" data-a="fullmode">${TEST()?"Tam sürümü göster (geliştirici)":"Test görünümüne dön"}</button><p class="mut sm" style="margin:0" id="expMsg"></p></div></details>`;
-  h+=`<details><summary>Görsel kaynakları</summary><div><p class="mut sm" style="margin:0">Alet fotoğrafları Wikimedia Commons ve Flickr'dan, açık lisansla kullanıldı; yalnız boyutları küçültüldü.</p>${IMG_CREDITS.map(c=>`<p class="sm" style="margin:0"><b>${esc(c[0])}:</b> <a href="${c[4]}" target="_blank" rel="noopener">"${esc(c[1])}"</a> – ${esc(c[2])} – <a href="${c[5]}" target="_blank" rel="noopener">${esc(c[3])}</a></p>`).join("")}</div></details>`;
+  h+=`<details><summary>Görsel kaynakları</summary><div><p class="mut sm" style="margin:0">Alet görselleri bu uygulama için yapay zekâ (Google Gemini) ile üretildi ve elle kontrol edildi. Üçüncü taraf fotoğraf kullanılmıyor.</p></div></details>`;
   h+=`<p class="foot">Sürüm: <b>${APP_VER}</b> · 10 Aralık 2026</p>`;
   return h;
 }
@@ -1035,7 +1035,7 @@ function drawSes(){reqWL();
     <div id="setWarn" class="note n-warn" style="display:${el>=180?"block":"none"}">${el>=300?"<b>Set 5 dakikayı geçti — hâlâ devam ediyor mu?</b>":"Set 3 dakikayı geçti. Bitirdiysen 'Set bitti'ye bas."}
       ${el>=300?`<div class="g2" style="margin-top:8px"><button class="ghost" data-pa="pauseset">${ses.setPauseAt?"Devam et":"Duraklat"}</button><button class="go" data-pa="${doneAct}">Set bitti</button></div>`:""}</div>
     <button class="go wide" style="margin-top:10px" data-pa="${doneAct}">Set ${d+1} bitti${ses.uni?" (iki taraf)":""}</button>
-    <div class="g2" style="margin-top:8px"><button class="ghost" data-pa="tempo">${tempoT.length?"Tempoyu durdur":"Tempo say (sesli)"}</button><button class="ghost" data-pa="cue">Tekrar söyle</button></div>
+    ${TEST()?`<div style="margin-top:8px"><button class="ghost" data-pa="cue" style="width:100%">Tekrar söyle</button></div>`:`<div class="g2" style="margin-top:8px"><button class="ghost" data-pa="tempo">${tempoT.length?"Tempoyu durdur":"Tempo say (sesli)"}</button><button class="ghost" data-pa="cue">Tekrar söyle</button></div>`}<!-- v3.29: Tempo say test görünümünde gizli; yeni tempo araştırması bitince eklenecek (Abdullah, 11 Ara) -->
     <button class="ghost wide" style="margin-top:8px" data-pa="cancelstart">Seti iptal et (yanlış başladı)</button>
     <div class="g2" style="margin-top:8px"><button class="ghost" style="color:var(--red)" data-pa="issue">Bir sorun var</button><button class="ghost" data-pa="close">Listeye dön</button></div>`;
   }else if(ses.mode==="issue"){
