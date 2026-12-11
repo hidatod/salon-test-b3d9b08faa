@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Salon Prototipi (v3.28)</title>
+<title>Salon Prototipi (v3.28.1)</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -150,7 +150,7 @@ button.eqcard{font:inherit;color:inherit;text-align:left;cursor:pointer}
 
 <script>
 {
-const APP_VER="prototip v3.28";
+const APP_VER="prototip v3.28.1";
 const SES_KEY="salonProto3_ses";
 /* ---------- VERİ ---------- */
 const REG={omuz:"Omuz",gogus:"Göğüs",sirt:"Sırt",kol_on:"Ön kol (biceps)",kol_arka:"Arka kol (triceps)",karin:"Karın",bel:"Bel",kalca:"Kalça / basen",on_bacak:"Ön bacak",arka_bacak:"Arka bacak",kalf:"Kalf"};
@@ -383,10 +383,14 @@ const AUD_IX={k:{},e:{}};AUD.forEach(([b,k,e])=>{if(k)AUD_IX.k[audN(k)]=b;const 
 function audVoice(){const v=st.prefs.voice||"k";return st.lang==="tr"&&(v==="k"||v==="e")?v:null}
 function audKey(txt){const v=audVoice();return v?AUD_IX[v][audN(txt)]||null:null}
 let audEl=null,audTok=0,audOpen=false;
+/* v3.28.1: iOS 17+ Safari'de koç sesi "kısa bildirim" sayılsın; telefondaki müzik durmasın, konuşurken kısılsın. Desteklemeyen tarayıcı atlar. */
+try{if(navigator.audioSession)navigator.audioSession.type="transient"}catch(x){}
+/* v3.28.1: kulaklık/kilit ekranı oynat tuşu koç cümlesini yeniden çalmasın */
+function audRelease(a){try{a.pause();a.removeAttribute("src");a.load()}catch(x){}}
 function audGet(){if(!audEl){audEl=new Audio();audEl.preload="auto"}return audEl}
-function audUnlock(){if(audOpen)return;audOpen=true;try{const a=audGet();a.src=AUD_SIL;const p=a.play();if(p&&p.catch)p.then(()=>{try{a.pause()}catch(x){}}).catch(()=>{audOpen=false})}catch(e){audOpen=false}}
-document.addEventListener("pointerdown",audUnlock,true);document.addEventListener("touchend",audUnlock,true);
-function hush(){audTok++;try{audEl&&audEl.pause()}catch(x){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(x){}}
+/* v3.28.1: kilit artık ilk dokunuşta değil, yalnız "Sesli koç" modunda "Sete başla" dokunuşunda açılır (müzik uygulamaya girince kesilmesin). */
+function audUnlock(){if(audOpen)return;if((st.prefs.audioMode||"voice")!=="voice"||!audVoice())return;audOpen=true;try{const a=audGet();a.src=AUD_SIL;const p=a.play();if(p&&p.catch)p.then(()=>audRelease(a)).catch(()=>{audOpen=false})}catch(e){audOpen=false}}
+function hush(){audTok++;try{audEl&&audRelease(audEl)}catch(x){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(x){}}
 function ttsOne(t,cut,cb){
   try{
     if(!window.speechSynthesis||!t){setTimeout(cb,0);return}
@@ -401,8 +405,8 @@ function ttsOne(t,cut,cb){
 }
 function mp3One(key,txt,tok,cb){
   const a=audGet();let f=false;
-  const end=()=>{if(f)return;f=true;clearTimeout(fb);a.onended=a.onerror=null;cb()};
-  const fail=()=>{if(f)return;f=true;clearTimeout(fb);a.onended=a.onerror=null;if(tok!==audTok){cb();return}ttsOne(txt,false,cb)};
+  const end=()=>{if(f)return;f=true;clearTimeout(fb);a.onended=a.onerror=null;audRelease(a);cb()};
+  const fail=()=>{if(f)return;f=true;clearTimeout(fb);a.onended=a.onerror=null;audRelease(a);if(tok!==audTok){cb();return}ttsOne(txt,false,cb)};
   const fb=setTimeout(end,16000);
   a.onended=end;a.onerror=fail;
   try{a.src=AUD_DIR+key+"-"+(audVoice()==="e"?"erkek":"kadin")+".mp3";const p=a.play();if(p&&p.catch)p.catch(fail)}catch(e){fail()}
@@ -962,6 +966,7 @@ function tickRest(){
   const elapsed=Math.max(0,Math.floor((Date.now()-ses.restStartMs)/1000));
   const rem=targetSec-elapsed;
   const undo=$("undoBar");if(undo&&ses.undoUntil&&Date.now()>ses.undoUntil)undo.style.display="none";
+  if(rem<=5&&!ses.warn10Done)ses.warn10Done=true; /* v3.28.1: uygulamaya geç dönülünce gecikmiş "On saniye" okunmasın */
   if(rem<=10&&rem>0&&targetSec>15&&!ses.warn10Done){
     ses.warn10Done=true;
     if(st.prefs.audioMode==="voice")speak(T("On saniye","Ten seconds"),true,null,audVoice()?["On saniye kaldı."]:null);else beep(880,120);
@@ -1105,7 +1110,7 @@ $("panel").addEventListener("click",ev=>{
   if(!ses)return;const b=ev.target.closest("button");if(!b)return;if(b.dataset.risk){riskSheet(b.dataset.risk);return}const id=ses.id,e=EX[id],L=lt(id);
   const a=b.dataset.pa;
   if(a==="close"){close();render();return}
-  if(a==="startset"){startSpeakingSet();return}
+  if(a==="startset"){audUnlock();startSpeakingSet();return}
   if(a==="cancelstart"){clearInterval(timer);stopTempo();hush();ses.mode="ready";ses.setStartMs=null;ses.setPauseAt=null;ses.doneAtMs=null;ses.side=1;ses.line="";saveSes();drawSes();return}
   if(a==="startwu"){ses.mode="warmup";saveSes();drawSes();return}
   if(a==="backready"){ses.mode="ready";saveSes();drawSes();return}
