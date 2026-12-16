@@ -485,7 +485,7 @@ function bugun(){
   let h="";
   if(!st.prefs.seenIntro){
     h+=`<div class="card n-teal" style="border:0"><div class="row"><b class="sp">Giriş süresi: ${st.prefs.entrySec} sn</b><button class="ghost" style="min-height:34px;padding:0 10px;font-size:13px" data-a="seenintro">Anladım</button></div>
-    <p class="sm" style="margin:6px 0 8px">Biz yaklaşık ${st.prefs.entrySec} sn giriş süresi sayıyoruz (seti bitirip kiloyu ve tekrarı girme süresi), istersen değiştirebilirsin. Dinlenme sayacı bunu otomatik düşer.</p>
+    <p class="sm" style="margin:6px 0 8px">Biz yaklaşık ${st.prefs.entrySec} sn giriş süresi sayıyoruz (telefona ulaşıp kiloyu ve tekrarı girme süren), istersen değiştirebilirsin. Dinlenme sayacı bunu otomatik düşer.</p>
     <div class="row">${[0,5,10,15].map(v=>`<button class="chip ${st.prefs.entrySec===v?"on":""}" data-entry="${v}">${v===0?"0 sn (kapalı)":v+" sn"}</button>`).join("")}</div></div>`;
   }
   {const ws=dayStats(today(),DAYS[st.day].ids);if(ws.sets)h+=`<div class="card ${dayFinished()?"n-teal":""}" style="${dayFinished()?"border:0":""}"><div class="row"><b class="sp">${dayFinished()?"Antrenman tamam":"Bugün: "+ws.sets+" set"}</b><button class="ghost" style="min-height:34px;padding:0 12px;font-size:13px" data-a="wsum">Özeti gör</button></div></div>`}
@@ -715,7 +715,7 @@ function ben(){
   <p class="mut sm" style="margin:0">Uygulama tahlil veya MR yorumlamaz; sadece seçtiğin duruma göre genel önlemleri gösterir. Tüm metinler taslaktır.</p>
   <button class="ghost" data-a="delhealth">Sağlık bilgilerimi sil</button>`:""}</div></details>`;
   h+=`<details open><summary>Antrenman ve ses ayarları</summary><div>
-  <div class="fld">Giriş süresi (dinlenmeden düşülen pay)<div class="row">${[0,5,10,15].map(v=>`<button class="chip ${st.prefs.entrySec===v?"on":""}" data-entry="${v}">${v===0?"0 sn (kapalı)":v+" sn"}</button>`).join("")}</div></div>
+  <div class="fld">Giriş süresi: telefona ulaşıp girişi yapma süren (dinlenmeden düşülür)<div class="row">${[0,5,10,15].map(v=>`<button class="chip ${st.prefs.entrySec===v?"on":""}" data-entry="${v}">${v===0?"0 sn (kapalı)":v+" sn"}</button>`).join("")}</div></div>
   <div class="fld">Ses modu<div class="row">${[["voice","Sesli koç"],["beep","Bip + titreşim"],["mute","Sessiz"]].map(([m,l])=>`<button class="chip ${st.prefs.audioMode===m?"on":""}" data-amode="${m}">${l}</button>`).join("")}</div></div>
   <div class="fld">Koç sesi<div class="row">${[["k","Kadın (Kore)"],["e","Erkek (Orus)"],["tts","Tarayıcı sesi"]].map(([v,l])=>`<button class="chip ${(st.prefs.voice||"k")===v?"on":""}" data-voice="${v}">${l}</button>`).join("")}</div><button class="ghost" data-a="voicetest" style="margin-top:6px">Sesi dene</button><span class="sm">Gemini sesleri (v3.28). Dosyası olmayan ya da metni değişen cümleler tarayıcı sesiyle okunur. İngilizcede tarayıcı sesi.</span></div>
   <div class="fld">Risk etiketleri<div class="row">${[["1","Göster"],["0","Gizle"]].map(([v,l])=>`<button class="chip ${(st.prefs.showRisk!==false)===(v==="1")?"on":""}" data-rkshow="${v}">${l}</button>`).join("")}</div><span class="sm">Bugün ve set ekranında gizlenir; Aletler sayfasında her zaman görünür. Yük önerileri ve uyarılar aynı çalışır.</span></div>
